@@ -67,10 +67,15 @@
     "react": ">=18"
   },
   "peerDependenciesMeta": {
-    "react": { "optional": true }
+    "react": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "roughjs": "^4.6.6"
   }
 }
