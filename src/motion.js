@@ -1,10 +1,10 @@
-import { hash } from './core.js';
+import { hash, resolve } from './core.js';
 import { play } from './audio.js';
 
 const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function signature(name) {
-  const h = hash(name);
+  const h = hash(resolve(name));
   return {
     direction: h & 1 ? 1 : -1,
     angle: 4 + ((h >>> 1) & 11),

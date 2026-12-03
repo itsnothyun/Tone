@@ -28,7 +28,7 @@ test.after(() => {
 test('root serves the landing page', async () => {
   const response = await fetch(base + '/');
   assert.equal(response.status, 200);
-  assert.ok((await response.text()).includes('id="pricing"'), 'not the landing page');
+  assert.match(await response.text(), /<title>Tone/);
 });
 
 test('malformed JSON is a 400, not a 500', async () => {

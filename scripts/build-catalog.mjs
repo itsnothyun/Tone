@@ -16,7 +16,7 @@ Object.entries(extras).forEach(([name, words]) => {
 });
 
 const payload = {
-  name: 'Unique Icons',
+  name: 'Tone',
   source: 'matita-dev/icons v0.7.0 (MIT)',
   count: catalog.length,
   icons: catalog

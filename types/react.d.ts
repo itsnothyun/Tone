@@ -1,9 +1,19 @@
 import type { ReactNode, CSSProperties, RefObject, ReactElement } from 'react';
-import type { SoundMeta, SoundOverrides } from './index.js';
+import type { Finish, SoundMeta, SoundOverrides, Tone } from './index.js';
 
-export function useUniqueIcon(
+export interface ToneIconOptions {
+  size?: number;
+  pencil?: boolean;
+  finish?: Finish;
+  tone?: Tone;
+  /** Accessible name; omit for decorative icons (they get aria-hidden). */
+  title?: string;
+  overrides?: SoundOverrides;
+}
+
+export function useToneIcon(
   name: string,
-  options?: { size?: number; pencil?: boolean; overrides?: SoundOverrides }
+  options?: ToneIconOptions
 ): {
   ref: RefObject<HTMLElement>;
   meta: SoundMeta;
@@ -11,16 +21,20 @@ export function useUniqueIcon(
   markup: string;
 };
 
-export interface UniqueIconProps {
+export interface ToneIconProps extends ToneIconOptions {
   name: string;
-  size?: number;
-  pencil?: boolean;
   sound?: boolean;
   strength?: number;
-  overrides?: SoundOverrides;
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
 }
 
-export function UniqueIcon(props: UniqueIconProps): ReactElement;
+export function ToneIcon(props: ToneIconProps): ReactElement;
+
+/** @deprecated Use useToneIcon. */
+export const useUniqueIcon: typeof useToneIcon;
+/** @deprecated Use ToneIconProps. */
+export type UniqueIconProps = ToneIconProps;
+/** @deprecated Use ToneIcon. */
+export const UniqueIcon: typeof ToneIcon;

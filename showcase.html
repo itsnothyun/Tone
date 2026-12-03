@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unique Icons · colour showcase</title>
+  <title>Tone · colour showcase</title>
   <link rel="stylesheet" href="site.css">
   <style>
     * { box-sizing:border-box; }
@@ -34,12 +34,12 @@
 </head>
 <body>
   <nav class="site-nav"><div class="site-nav-inner">
-    <a class="brand" href="/index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg></span>Unique <span class="brand-dim">icons</span></a>
+    <a class="brand" href="/index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg></span>Tone <span class="brand-dim">icons</span></a>
     <div class="nav-links"><a href="/index.html">Home</a><a href="/showcase.html" aria-current="page">Library</a><a href="/gallery.html">Sound + motion</a><a href="/designer.html">Cue designer</a></div>
     <div class="nav-right"><button class="pill" id="sound" aria-pressed="false">Sound on</button><button class="pill" id="theme" aria-label="Toggle theme">Theme</button><a class="btn btn-accent" href="/index.html#pricing">Get full access</a></div>
   </div></nav>
   <main class="wrap">
-    <div class="eyebrow">Unique Icons · colour edition</div>
+    <div class="eyebrow">Tone · colour edition</div>
     <h1>450 icons, four finishes</h1>
     <p class="sub">The whole kit now includes original duotone and glass finishes alongside ink and solid. Colours are assigned deterministically from each glyph's name; the drawings and palettes are our own, not copied from any commercial set. Every glyph still carries its purpose-driven sound and motion.</p>
 
@@ -66,10 +66,10 @@
     <div class="foot">Icons derived from <a href="https://github.com/matita-dev/icons">matita-dev/icons</a> (MIT) with 10 original extra glyphs. Checkout and licences by <a href="https://polar.sh">Polar</a>. Attribution in <code>NOTICE</code>.</div>
   </main>
 
-  <script src="dist/unique-icons.js"></script>
+  <script src="dist/tone.js"></script>
   <script>
     (function () {
-      var UI = window.UniqueIcons;
+      var UI = window.ToneIcons;
       document.getElementById('theme').addEventListener('click', function () {
         var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);

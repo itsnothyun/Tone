@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unique Icons — full set</title>
+  <title>Tone — full set</title>
   <link rel="stylesheet" href="site.css">
   <style>
     * { box-sizing: border-box; }
@@ -33,7 +33,7 @@
 </head>
 <body>
   <nav class="site-nav"><div class="site-nav-inner">
-    <a class="brand" href="/index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg></span>Unique <span class="brand-dim">icons</span></a>
+    <a class="brand" href="/index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg></span>Tone <span class="brand-dim">icons</span></a>
     <div class="nav-links"><a href="/index.html">Home</a><a href="/showcase.html">Library</a><a href="/gallery.html" aria-current="page">Sound + motion</a><a href="/designer.html">Cue designer</a></div>
     <div class="nav-right"><button class="pill" id="theme" aria-label="Toggle theme">Theme</button><a class="btn btn-accent" href="/index.html#pricing">Get full access</a></div>
   </div></nav>
@@ -44,7 +44,7 @@
     </filter>
   </svg>
   <main class="wrap">
-    <div class="eyebrow">Unique Icons · spatial audio edition</div>
+    <div class="eyebrow">Tone · spatial audio edition</div>
     <h1>440 pencil-drawn glyphs</h1>
     <p class="sub">Every glyph gets a physical voice: a layered strike with a transient, low body, inharmonic material partials and a quiet tail, panned to where it sits. Brass, glass, wood, paper and cloth are shared across the family; pitch, schedule and motion come from the glyph's name.</p>
 
@@ -68,10 +68,10 @@
     <div class="foot">Icons: <a href="https://github.com/matita-dev/icons">matita-dev/icons</a> (MIT) · Sound: <a href="https://github.com/eakbulut/foley">foley</a> (MIT) · Attribution in <code>NOTICE</code>. Hover for a quiet cue, click for the full one.</div>
   </main>
 
-  <script src="dist/unique-icons.js"></script>
+  <script src="dist/tone.js"></script>
   <script>
     (function () {
-      var UI = window.UniqueIcons;
+      var UI = window.ToneIcons;
       document.getElementById('theme').addEventListener('click', function () {
         var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);

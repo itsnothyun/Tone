@@ -9,7 +9,8 @@ const globalApi = {
 };
 
 if (typeof window !== 'undefined') {
-  window.UniqueIcons = globalApi;
+  window.ToneIcons = globalApi; // not window.Tone: Tone.js owns that global
+  window.UniqueIcons = globalApi; // Unique Icons 2.0 name, kept as an alias
   window.Foley = foley;
 }
 

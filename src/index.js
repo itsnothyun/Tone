@@ -10,4 +10,4 @@ export * from './recipes.js';
 export { ARCHETYPES } from './archetypes.js';
 export { normalizeSpec } from './spec.js';
 
-export const VERSION = '2.0.0';
+export { VERSION, NAME, PACKAGE } from './version.js';

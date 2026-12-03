@@ -142,7 +142,7 @@ const server = http.createServer(async (request, response) => {
           allow_discount_codes: true,
           success_url: config.publicUrl + '/success.html?checkout_id={CHECKOUT_ID}&customer=' + encodeURIComponent(externalId),
           return_url: config.publicUrl + '/showcase.html',
-          metadata: { source: 'unique-icons', plan }
+          metadata: { source: 'tone', plan }
         }
       });
       json(response, 200, { url: checkout.url, id: checkout.id });
@@ -234,5 +234,5 @@ const server = http.createServer(async (request, response) => {
 });
 
 server.listen(config.port, () => {
-  process.stdout.write('Unique Icons store listening on ' + config.publicUrl + ' (' + config.environment + ')\n');
+  process.stdout.write('Tone store listening on ' + config.publicUrl + ' (' + config.environment + ')\n');
 });

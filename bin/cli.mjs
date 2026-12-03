@@ -6,6 +6,14 @@ import { ARCHETYPES } from '../src/archetypes.js';
 import { soundMeta, specFor } from '../src/audio.js';
 import { signature } from '../src/motion.js';
 import { RECIPES } from '../src/recipes.js';
+import { VERSION } from '../src/version.js';
+import { basename } from 'node:path';
+
+// `tone-icons list | head` closes stdout early; that is not an error.
+process.stdout.on('error', (error) => {
+  if (error.code === 'EPIPE') process.exit(0);
+  throw error;
+});
 
 const args = process.argv.slice(2);
 const command = args[0] || 'help';
@@ -14,17 +22,37 @@ const flag = (name, fallback) => {
   return index === -1 ? fallback : args[index + 1];
 };
 
+const invokedAs = basename(process.argv[1] || '');
+if (invokedAs === 'unique-icons' && command !== 'mcp') {
+  process.stderr.write('unique-icons is now tone-icons; the old command still works but will be removed.\n');
+}
+
+const FINISHES = ['ink', 'pencil', 'solid', 'duotone', 'glass'];
+
+function svgOptions() {
+  const variant = flag('--variant', 'ink');
+  const finish = flag('--finish', variant);
+  if (!FINISHES.includes(finish)) {
+    process.stderr.write(`Unknown finish: ${finish} (use ${FINISHES.join(', ')})\n`);
+    process.exit(1);
+  }
+  return { size: 24, pencil: finish === 'pencil', style: finish, tone: args.includes('--mono') ? 'mono' : undefined };
+}
+
 function help() {
-  process.stdout.write(`Unique Icons 2.0.0
+  process.stdout.write(`Tone ${VERSION} — icons that move, sound and mean something
 
 Usage:
-  unique-icons list [--limit 20]
-  unique-icons search <query>
-  unique-icons show <name> [--variant ink|pencil]
-  unique-icons add <name> [--variant ink|pencil] [--out ./icons]
-  unique-icons sound <name> [--json]
-  unique-icons archetypes
-  unique-icons mcp
+  tone-icons list [--limit 20]
+  tone-icons search <query>
+  tone-icons show <name> [--finish ink|pencil|solid|duotone|glass] [--mono]
+  tone-icons add <name> [--finish ...] [--mono] [--out ./icons]
+  tone-icons sound <name> [--json]
+  tone-icons archetypes
+  tone-icons mcp
+  tone-icons --version
+
+--variant ink|pencil is still accepted. unique-icons is a deprecated alias.
 `);
 }
 
@@ -34,8 +62,8 @@ function list() {
   process.stdout.write(`${ICON_NAMES.length} icons total\n`);
 }
 
-function find(query) {
-  const results = search(query);
+function find(...words) {
+  const results = search(words.filter((word) => !word.startsWith('--')).join(' '));
   results.forEach((icon) => {
     process.stdout.write(`${icon.name.padEnd(28)} ${ARCHETYPES[icon.name] || 'click'}  ${icon.keywords.slice(0, 4).join(', ')}\n`);
   });
@@ -48,11 +76,11 @@ function show(name) {
     process.exitCode = 1;
     return;
   }
-  const variant = flag('--variant', 'ink');
+  const options = svgOptions();
   const meta = soundMeta(name);
   const motion = signature(name);
   process.stdout.write(`name: ${name}\narchetype: ${meta.archetype}\nsound: ${meta.duration} ms, ${meta.layers} layers\nmotion: ${motion.duration} ms, ${motion.direction > 0 ? 'clockwise' : 'anticlockwise'} ${motion.angle}°\nkeywords: ${meta.keywords.join(', ')}\n\n`);
-  process.stdout.write(svg(name, { size: 24, pencil: variant === 'pencil' }) + '\n');
+  process.stdout.write(svg(name, options) + '\n');
 }
 
 function add(name) {
@@ -61,11 +89,11 @@ function add(name) {
     process.exitCode = 1;
     return;
   }
-  const variant = flag('--variant', 'ink');
+  const options = svgOptions();
   const directory = resolvePath(flag('--out', 'icons'));
   mkdirSync(directory, { recursive: true });
   const file = resolvePath(directory, `${name}.svg`);
-  writeFileSync(file, svg(name, { size: 24, pencil: variant === 'pencil' }) + '\n');
+  writeFileSync(file, svg(name, options) + '\n');
   process.stdout.write(`${file}\n`);
 }
 
@@ -99,7 +127,8 @@ function archetypes() {
     .forEach(([name, count]) => process.stdout.write(`${name.padEnd(12)} ${count}\n`));
 }
 
-const handlers = { help, list, search: find, show, add, sound, archetypes };
+const version = () => process.stdout.write(VERSION + '\n');
+const handlers = { help, '--help': help, '-h': help, '--version': version, '-v': version, list, search: find, show, add, sound, archetypes };
 
 if (command === 'mcp') {
   import('../mcp/server.mjs').then((module) => module.start());

@@ -1,7 +1,7 @@
 import { playSpec, set, get, unlock, getAnalyser, toWavSpec } from '@foleyjs/core';
 import { ARCHETYPES } from './archetypes.js';
 import { RECIPES } from './recipes.js';
-import { KEYWORDS, hash } from './core.js';
+import { KEYWORDS, hash, resolve } from './core.js';
 import { normalizeSpec } from './spec.js';
 
 const UP = /\b(up|rise|rising|lift|open|expand|zoom.in|on|increase|upload)\b/;
@@ -10,6 +10,7 @@ const BIG = /\b(large|big|huge|heavy|wide|giant)\b/;
 const SMALL = /\b(small|mini|tiny|micro|little|compact)\b/;
 
 export function specFor(name, overrides = {}) {
+  name = resolve(name);
   const archetype = ARCHETYPES[name] || 'click';
   const recipe = RECIPES[archetype];
   const h = hash(name);
@@ -102,6 +103,7 @@ export function specFor(name, overrides = {}) {
 }
 
 export function soundMeta(name, overrides = {}) {
+  name = resolve(name);
   const spec = specFor(name, overrides);
   const h = hash(name);
   return {
@@ -122,6 +124,7 @@ export function positionFor(element, width = window.innerWidth, height = window.
 }
 
 export function play(name, element, strength = 0.75, overrides = {}) {
+  name = resolve(name);
   unlock();
   const options = { id: name, volume: strength };
   if (element) options.pos = positionFor(element);

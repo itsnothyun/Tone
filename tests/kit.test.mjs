@@ -137,3 +137,20 @@ test('mono tone keeps every finish on currentColor', () => {
     assert.ok(/#[0-9a-f]{6}/i.test(svg('bell', { style })), style + ' colour lost its palette');
   }
 });
+
+test('version and name are single-sourced', async () => {
+  const { readFileSync } = await import('node:fs');
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+  const api = await import('../src/index.js');
+  assert.equal(api.VERSION, pkg.version);
+  assert.equal(api.PACKAGE, pkg.name);
+  assert.equal(api.NAME, 'Tone');
+  assert.ok(execFileSync('node', ['bin/cli.mjs', '--version'], { encoding: 'utf8' }).includes(pkg.version));
+  assert.ok(execFileSync('node', ['bin/cli.mjs', 'help'], { encoding: 'utf8' }).startsWith('Tone '));
+});
+
+test('CLI accepts finishes and aliases', () => {
+  const out = execFileSync('node', ['bin/cli.mjs', 'show', 'house', '--finish', 'glass', '--mono'], { encoding: 'utf8' });
+  assert.ok(out.includes('archetype: wood') && out.includes('fill-opacity'));
+  assert.ok(execFileSync('node', ['bin/cli.mjs', 'search', 'arrow', 'up'], { encoding: 'utf8' }).startsWith('arrow-up '));
+});

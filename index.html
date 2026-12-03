@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Unique Icons — icons that move, sound and mean something</title>
+  <title>Tone — icons that move, sound and mean something</title>
   <meta name="description" content="450 pencil-drawn icons with 450 purpose-driven spatial sounds, spring motion, four colour finishes, an MCP server and a cue designer.">
   <link rel="stylesheet" href="site.css">
   <style>
@@ -19,7 +19,7 @@
 <body>
   <nav class="site-nav">
     <div class="site-nav-inner">
-      <a class="brand" href="/index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg></span>Unique <span class="brand-dim">icons</span></a>
+      <a class="brand" href="/index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg></span>Tone <span class="brand-dim">icons</span></a>
       <div class="nav-links">
         <a href="/showcase.html">Library</a>
         <a href="/gallery.html">Sound + motion</a>
@@ -67,8 +67,8 @@
       <p>The whole kit ships as an ESM package with types, a React hook, a CLI and an MCP server — so your coding agent can find an icon by meaning and drop it in.</p>
     </div>
     <div class="grid-3">
-      <div class="feature card"><span class="num">1</span><h3>Install</h3><p>One command adds the package. No CDN, no network fetch at runtime, no audio files to host.</p><div class="install">npm i <b>unique-icons</b></div></div>
-      <div class="feature card"><span class="num">2</span><h3>Ask your agent</h3><p>Search by meaning through MCP: “find an icon for a ringing notification”, then add it to the app.</p><div class="install">unique-icons <b>search bell</b></div></div>
+      <div class="feature card"><span class="num">1</span><h3>Install</h3><p>One command adds the package. No CDN, no network fetch at runtime, no audio files to host.</p><div class="install">npm i <b>tone-icons</b></div></div>
+      <div class="feature card"><span class="num">2</span><h3>Ask your agent</h3><p>Search by meaning through MCP: “find an icon for a ringing notification”, then add it to the app.</p><div class="install">tone-icons <b>search bell</b></div></div>
       <div class="feature card"><span class="num">3</span><h3>Make it yours</h3><p>Open the cue designer, tune the layers by ear, export WAV or copy the override recipe into your code.</p><div class="install">npm run <b>serve</b> → /designer.html</div></div>
     </div>
   </section>
@@ -107,17 +107,17 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div><strong>Unique Icons</strong><br>Icons with a physical voice.</div>
+      <div><strong>Tone</strong><br>Icons with a physical voice.</div>
       <div><strong>Explore</strong><br><a href="/showcase.html">Library</a> · <a href="/gallery.html">Sound + motion</a> · <a href="/designer.html">Cue designer</a></div>
       <div><strong>Open source</strong><br>Matita icons (MIT) · foley (MIT) · roughjs (MIT)</div>
       <div><strong>Account</strong><br><a href="/success.html">Purchase status</a> · Terms · Privacy · Contact</div>
     </div>
   </footer>
 
-  <script src="dist/unique-icons.js"></script>
+  <script src="dist/tone.js"></script>
   <script>
     (function () {
-      var UI = window.UniqueIcons;
+      var UI = window.ToneIcons;
       var featured = ['bell', 'heart', 'rocket', 'crystal', 'candy', 'clover', 'search', 'gift', 'download', 'lock', 'star', 'mushroom'];
 
       document.getElementById('tiles').innerHTML = featured.slice(0, 5).map(function (name) {

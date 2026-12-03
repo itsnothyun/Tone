@@ -90,7 +90,7 @@ async function exportWav() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `unique-icons-${state.name}.wav`;
+  link.download = `tone-${state.name}.wav`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
