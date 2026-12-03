@@ -1,4 +1,4 @@
-Unique Icons — third-party notices
+Tone (formerly Unique Icons) — third-party notices
 
 This kit vendors open-source components. Their licenses are preserved in full
 beside the vendored copies. The additions made here (branding, catalog, gallery,
@@ -20,3 +20,6 @@ roughjs — deterministic hand-drawn path generation
 Source: https://github.com/rough-stuff/rough
 License: MIT. Copyright (c) Preet Shihn
 Installed as a development dependency; used by scripts/sketchify.mjs only.
+
+Tone's own code, catalog, spatial-audio mapping and original glyphs are MIT licensed;
+see LICENSE.
