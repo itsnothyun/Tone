@@ -47,20 +47,20 @@
     <h1 class="title">Icons that move, sound and mean something.</h1>
     <p class="subtitle">A pencil-drawn icon kit where every glyph has a physical voice. Pick a bell and it rings; pick a heart and it thumps. Spatial audio follows the icon across your screen.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="/showcase.html">Browse the library</a>
+      <a class="btn btn-quiet" href="/showcase.html">Browse the library</a>
       <a class="btn btn-accent" href="#pricing" data-goto-buy>Get full access — $19</a>
     </div>
   </header>
 
   <section class="wrap" style="padding-bottom:60px">
-    <div class="works">React · Vue · SwiftUI · Flutter · Figma · CLI + MCP</div>
+    <div class="works">ES modules · React · Browser bundle · CLI · MCP</div>
   </section>
 
   <section class="wrap section" id="collection">
     <div class="section-head">
       <div class="eyebrow">The collection</div>
       <h2>One drawing, four finishes</h2>
-      <p>Ink, duotone, glass and solid. Colours are assigned deterministically from each name, so the set stays coherent even at 450 icons.</p>
+      <p>Ink, duotone, glass and solid, in mono by default: layers are separated by tone alone and follow your text colour. Switch to colour and each name gets its own hue, assigned deterministically so the set stays coherent at 450 icons.</p>
     </div>
     <div class="icon-grid" id="featured"></div>
   </section>
@@ -128,15 +128,17 @@
   <script>
     (function () {
       var UI = window.ToneIcons;
+      // Mono unless the visitor picked Colour on the library page.
+      var tone = ToneSite.read('tone-tone') === 'colour' ? 'colour' : 'mono';
       var featured = ['bell', 'heart', 'rocket', 'crystal', 'candy', 'clover', 'search', 'gift', 'download', 'lock', 'star', 'mushroom'];
 
       document.getElementById('tiles').innerHTML = featured.slice(0, 5).map(function (name) {
-        return '<a class="tile" href="/showcase.html"><span class="hero-tile-art">' + UI.svg(name, { size: 48, style: 'glass' }) + '</span></a>';
+        return '<a class="tile" href="/showcase.html"><span class="hero-tile-art">' + UI.svg(name, { size: 48, style: 'glass', tone: tone }) + '</span></a>';
       }).join('');
 
       document.getElementById('featured').innerHTML = featured.map(function (name) {
         var meta = UI.soundMeta(name);
-        return '<div class="icon-card card" tabindex="0" role="button" data-name="' + name + '"><div class="art">' + UI.svg(name, { size: 44, style: 'glass' }) + '</div><div><div class="name">' + name + '</div><div class="kind">' + meta.archetype + ' · ' + meta.duration + ' ms</div></div></div>';
+        return '<div class="icon-card card" tabindex="0" role="button" data-name="' + name + '"><div class="art">' + UI.svg(name, { size: 44, style: 'glass', tone: tone }) + '</div><div><div class="name">' + name + '</div><div class="kind">' + meta.archetype + ' · ' + meta.duration + ' ms</div></div></div>';
       }).join('');
 
       UI.foley.set({ volume: 0.5, space: 0.16 });

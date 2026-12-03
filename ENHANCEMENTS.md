@@ -93,7 +93,8 @@ Score = value for effort. "Built" marks what this pass shipped.
 | 12 | Types complete (`motion`, `icons`, `names`, `describe`, new Tone names, `tone` option) | DX | rough #12 | Built |
 | 13 | Single-source version (`src/version.js`, test-checked against package.json); CLI `--version`, `--finish`, `--mono`, multi-word search, quiet EPIPE | DX | rough #13 | Built |
 | 14 | Visible keyboard focus rings on cards, pills and buttons | a11y | no `:focus-visible` rule for gallery buttons | Built |
-| 15 | Honest "works with" line (ESM, React, browser bundle, CLI, MCP) | trust | rough #14 | Owner decides (see below) |
+| 15 | Honest "works with" line (ESM, React, browser bundle, CLI, MCP) | trust | rough #14 | Built (owner 2026-12-03) |
+| 15b | Monochrome by default: mono finishes on every page, grey/ink accent replaces the blue `#0071fc`; Colour/Mono switch stays, defaulting to Mono | brand | rough #15, decisions 2 and 5 | Built (owner 2026-12-03) |
 | 16 | Use `standard-webhooks` package instead of hand-rolled verify | maintenance | `server/verify.mjs` | Later: current code is tested and correct; swap if more webhook types are added |
 | 16b | README with usage, rename table and dev commands (there was none) | docs | no README in repo | Built |
 | 17 | Fuzzy search (typo tolerance) with uFuzzy | feature | `search('serch')` finds nothing | Later |
@@ -101,7 +102,7 @@ Score = value for effort. "Built" marks what this pass shipped.
 | 19 | Browser tests for the pages (happy-dom or Playwright) and axe-core audit in CI | quality | tests only cover Node API | Later |
 | 20 | Use the official MCP TypeScript SDK (structured output, resources for SVGs) | feature | hand-rolled JSON-RPC in `mcp/server.mjs` | Later |
 | 21 | Remove legacy root v1 files (`kit.js`, `anim.js`, `engine.js`, `bell*.js`) | cleanup | unreferenced | Owner decides |
-| 22 | Vue / Svelte wrappers (only if the landing page keeps promising them) | feature | rough #14 | Later |
+| 22 | Vue / Svelte wrappers | feature | landing page no longer promises them | Later, only on demand |
 
 ## 3. Research: libraries and references
 
@@ -147,10 +148,10 @@ right choice for now.
 
 1. **Name collision.** "Tone" sits next to Tone.js (15k stars, owns npm `tone`) in the same web-audio
    space. `tone-icons` is free on npm today. Keep, or pick a more distinct mark?
-2. **Default finish tone.** The library page now has a Colour/Mono switch; it defaults to Colour so
-   the current look is unchanged. Mono may suit the brand better as the default.
-3. **Landing claims.** "Vue · SwiftUI · Flutter · Figma" are not built. Replace with what exists, or
-   build them.
+2. **Default finish tone.** Decided 2026-12-03: pages default to Mono (the library switch is
+   remembered; `?tone=colour` still links to colour). The JS API default (`tone: 'colour'`) is unchanged.
+3. **Landing claims.** Decided 2026-12-03: Vue, SwiftUI, Flutter and Figma removed; the line now reads
+   "ES modules · React · Browser bundle · CLI · MCP".
 4. **Legacy v1 files** at the root can be deleted.
-5. **Accent colour.** The blue `#0071fc` accent is the one non-monochrome element of the site
-   chrome; a Pulse-style grey/ink accent is a one-token change in `site.css`.
+5. **Accent colour.** Decided 2026-12-03: the accent is now the ink colour (`--accent`/`--on-accent`
+   in `site.css`, per theme); the hero glow, badge dot and success page are monochrome too.

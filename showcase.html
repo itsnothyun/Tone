@@ -64,8 +64,8 @@
         <button data-style="solid" aria-pressed="false">Solid</button>
       </div>
       <div class="group" id="tones" role="group" aria-label="Tone">
-        <button data-tone="colour" aria-pressed="true">Colour</button>
-        <button data-tone="mono" aria-pressed="false">Mono</button>
+        <button data-tone="mono" aria-pressed="true">Mono</button>
+        <button data-tone="colour" aria-pressed="false">Colour</button>
       </div>
     </div>
     <div class="meta" id="count" aria-live="polite"></div>
@@ -90,7 +90,7 @@
       var FINISHES = ['ink', 'duotone', 'glass', 'solid'];
       var style = params.get('finish') || ToneSite.read('tone-finish') || 'ink';
       if (FINISHES.indexOf(style) === -1) style = 'ink';
-      var tone = (params.get('tone') || ToneSite.read('tone-tone')) === 'mono' ? 'mono' : 'colour';
+      var tone = (params.get('tone') || ToneSite.read('tone-tone')) === 'colour' ? 'colour' : 'mono';
       if (params.get('q')) q.value = params.get('q');
 
       function press(group, attr, value) {
