@@ -1,0 +1,82 @@
+{
+  "feather": [
+    "quill",
+    "write",
+    "bird",
+    "light",
+    "soft",
+    "plume"
+  ],
+  "candy": [
+    "sweet",
+    "treat",
+    "wrapper",
+    "sugar",
+    "dessert",
+    "party"
+  ],
+  "clover": [
+    "luck",
+    "leaf",
+    "plant",
+    "nature",
+    "four",
+    "shamrock"
+  ],
+  "cookie": [
+    "biscuit",
+    "snack",
+    "chocolate",
+    "chip",
+    "sweet",
+    "dessert"
+  ],
+  "crystal": [
+    "gem",
+    "diamond",
+    "jewel",
+    "glass",
+    "shine",
+    "facet"
+  ],
+  "puzzle": [
+    "piece",
+    "game",
+    "solve",
+    "interlock",
+    "question",
+    "brain"
+  ],
+  "balloon": [
+    "party",
+    "float",
+    "lift",
+    "celebration",
+    "air",
+    "string"
+  ],
+  "bubble": [
+    "soap",
+    "sphere",
+    "float",
+    "chat",
+    "air",
+    "light"
+  ],
+  "cactus": [
+    "plant",
+    "desert",
+    "succulent",
+    "spike",
+    "green",
+    "nature"
+  ],
+  "mushroom": [
+    "fungus",
+    "forest",
+    "nature",
+    "cap",
+    "spore",
+    "toadstool"
+  ]
+}

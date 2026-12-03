@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Unique Icons — icons that move, sound and mean something</title>
+  <meta name="description" content="450 pencil-drawn icons with 450 purpose-driven spatial sounds, spring motion, four colour finishes, an MCP server and a cue designer.">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .hero-tile-art { display: grid; place-items: center; }
+    .hero-tile-art svg { width: 48px; height: 48px; }
+    .works { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; color: var(--dim); font: 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    .install { font: 12px/1.6 var(--mono); color: var(--muted); background: var(--panel); padding: 14px 16px; border-radius: 12px; box-shadow: var(--shadow); overflow-x: auto; }
+    .install b { color: var(--accent); font-weight: 400; }
+    .notice { font: 12px/1.4 var(--mono); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <a class="brand" href="/index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg></span>Unique <span class="brand-dim">icons</span></a>
+      <div class="nav-links">
+        <a href="/showcase.html">Library</a>
+        <a href="/gallery.html">Sound + motion</a>
+        <a href="/designer.html">Cue designer</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="nav-right">
+        <button class="pill" id="sound" aria-pressed="false">Sound on</button>
+        <button class="pill" id="theme" aria-label="Toggle theme">Theme</button>
+        <button class="btn btn-accent" data-buy="personal">Get full access</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero wrap">
+    <div class="tiles" id="tiles"></div>
+    <span class="badge"><b>450 icons</b> · 450 sounds · 39 archetypes</span>
+    <h1 class="title">Icons that move, sound and mean something.</h1>
+    <p class="subtitle">A pencil-drawn icon kit where every glyph has a physical voice. Pick a bell and it rings; pick a heart and it thumps. Spatial audio follows the icon across your screen.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="/showcase.html">Browse the library</a>
+      <button class="btn btn-accent" data-buy="personal">Get full access — $19</button>
+      <span class="notice" id="notice"></span>
+    </div>
+  </header>
+
+  <section class="wrap" style="padding-bottom:60px">
+    <div class="works">React · Vue · SwiftUI · Flutter · Figma · CLI + MCP</div>
+  </section>
+
+  <section class="wrap section" id="collection">
+    <div class="section-head">
+      <div class="eyebrow">The collection</div>
+      <h2>One drawing, four finishes</h2>
+      <p>Ink, duotone, glass and solid. Colours are assigned deterministically from each name, so the set stays coherent even at 450 icons.</p>
+    </div>
+    <div class="icon-grid" id="featured"></div>
+  </section>
+
+  <section class="wrap section" id="how">
+    <div class="section-head">
+      <div class="eyebrow">How it works</div>
+      <h2>Copy the command. Paste it into your agent.</h2>
+      <p>The whole kit ships as an ESM package with types, a React hook, a CLI and an MCP server — so your coding agent can find an icon by meaning and drop it in.</p>
+    </div>
+    <div class="grid-3">
+      <div class="feature card"><span class="num">1</span><h3>Install</h3><p>One command adds the package. No CDN, no network fetch at runtime, no audio files to host.</p><div class="install">npm i <b>unique-icons</b></div></div>
+      <div class="feature card"><span class="num">2</span><h3>Ask your agent</h3><p>Search by meaning through MCP: “find an icon for a ringing notification”, then add it to the app.</p><div class="install">unique-icons <b>search bell</b></div></div>
+      <div class="feature card"><span class="num">3</span><h3>Make it yours</h3><p>Open the cue designer, tune the layers by ear, export WAV or copy the override recipe into your code.</p><div class="install">npm run <b>serve</b> → /designer.html</div></div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div class="eyebrow">Why it feels different</div>
+      <h2>Designed, not merely decorated</h2>
+    </div>
+    <div class="grid-3">
+      <div class="feature card"><span class="num">A</span><h3>Purpose before material</h3><p>Bells ring, hearts thump, downloads fall, locks latch. 39 sound archetypes map each icon to what it actually is.</p></div>
+      <div class="feature card"><span class="num">B</span><h3>Sound in space</h3><p>HRTF placement puts each cue where its icon sits. Attack stays crisp; smooth decays and quiet tails give it weight.</p></div>
+      <div class="feature card"><span class="num">C</span><h3>One motion bus</h3><p>Contact, peak and settle events drive both the spring animation and the sound, so they land on the same beat.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="faq">
+    <div class="section-head"><div class="eyebrow">FAQs</div><h2>Good questions</h2></div>
+    <div class="faq" id="faq-list">
+      <div class="faq-item"><button class="faq-head">Is anything copied from Jiggicons?<span>+</span></button><div class="faq-body"><div><p>No. The drawings, palettes, sound recipes and motion are original. The base glyph shapes come from Matita icons (MIT); attribution is in <code>NOTICE</code>.</p></div></div></div>
+      <div class="faq-item"><button class="faq-head">What do I get with a licence?<span>+</span></button><div class="faq-body"><div><p>All 450 icons in four finishes, the npm package with types and React hook, CLI, MCP server, cue designer and future updates. Your licence key and downloads arrive by email through Polar.</p></div></div></div>
+      <div class="faq-item"><button class="faq-head">Can I use it in client work?<span>+</span></button><div class="faq-body"><div><p>Yes — commercial and client projects are fine, with no credit required. The only restriction is reselling the icon files themselves.</p></div></div></div>
+      <div class="faq-item"><button class="faq-head">Does sound play automatically?<span>+</span></button><div class="faq-body"><div><p>No. Audio starts after a user gesture, there is a persistent mute control, and <code>prefers-reduced-motion</code> stops the motion.</p></div></div></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="pricing">
+    <div class="section-head"><div class="eyebrow">Pricing</div><h2>One payment, every icon forever</h2><p>Prices shown here are labels; the exact amount, tax and receipt are handled by Polar.</p></div>
+    <div class="grid-3">
+      <div class="pricing-card card"><h3>Personal</h3><div class="price">$19</div><ul><li>One person, freelancers included</li><li>All 450 icons and four finishes</li><li>CLI, MCP and cue designer</li></ul><button class="btn btn-accent" data-buy="personal">Buy Personal</button></div>
+      <div class="pricing-card card"><h3>Team</h3><div class="price">$64</div><ul><li>Up to 10 people</li><li>One licence key for the team</li><li>Priority icon requests</li></ul><button class="btn btn-primary" data-buy="team">Buy Team</button></div>
+      <div class="pricing-card card"><h3>Business</h3><div class="price">$149</div><ul><li>Everyone at your company</li><li>Contractors included</li><li>Direct line for revisions</li></ul><button class="btn btn-primary" data-buy="business">Buy Business</button></div>
+    </div>
+    <p class="notice" id="buy-notice" style="margin-top:14px"></p>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><strong>Unique Icons</strong><br>Icons with a physical voice.</div>
+      <div><strong>Explore</strong><br><a href="/showcase.html">Library</a> · <a href="/gallery.html">Sound + motion</a> · <a href="/designer.html">Cue designer</a></div>
+      <div><strong>Open source</strong><br>Matita icons (MIT) · foley (MIT) · roughjs (MIT)</div>
+      <div><strong>Account</strong><br><a href="/success.html">Purchase status</a> · Terms · Privacy · Contact</div>
+    </div>
+  </footer>
+
+  <script src="dist/unique-icons.js"></script>
+  <script>
+    (function () {
+      var UI = window.UniqueIcons;
+      var featured = ['bell', 'heart', 'rocket', 'crystal', 'candy', 'clover', 'search', 'gift', 'download', 'lock', 'star', 'mushroom'];
+
+      document.getElementById('tiles').innerHTML = featured.slice(0, 5).map(function (name) {
+        return '<a class="tile" href="/showcase.html"><span class="hero-tile-art">' + UI.svg(name, { size: 48, style: 'glass' }) + '</span></a>';
+      }).join('');
+
+      document.getElementById('featured').innerHTML = featured.map(function (name) {
+        var meta = UI.soundMeta(name);
+        return '<div class="icon-card card" tabindex="0" role="button" data-name="' + name + '"><div class="art">' + UI.svg(name, { size: 44, style: 'glass' }) + '</div><div><div class="name">' + name + '</div><div class="kind">' + meta.archetype + ' · ' + meta.duration + ' ms</div></div></div>';
+      }).join('');
+
+      var soundButton = document.getElementById('sound');
+      var savedMute = localStorage.getItem('unique-icons-muted') === 'true';
+      UI.foley.set({ muted: savedMute, volume: 0.5, space: 0.16 });
+      soundButton.setAttribute('aria-pressed', String(savedMute));
+      soundButton.textContent = savedMute ? 'Sound off' : 'Sound on';
+      soundButton.addEventListener('click', function () {
+        var muted = !UI.foley.get().muted;
+        UI.foley.set({ muted: muted });
+        localStorage.setItem('unique-icons-muted', String(muted));
+        soundButton.setAttribute('aria-pressed', String(muted));
+        soundButton.textContent = muted ? 'Sound off' : 'Sound on';
+      });
+      window.addEventListener('pointerdown', function () { UI.foley.unlock(); }, { once: true });
+
+      var tiles = document.querySelectorAll('.tile');
+      tiles.forEach(function (tile, index) {
+        var name = featured[index];
+        tile.addEventListener('pointerenter', function () {
+          UI.play(name, tile, 0.2);
+          UI.motion.drawIn(tile.querySelector('svg'), 420);
+        });
+      });
+
+      var cards = document.querySelectorAll('.icon-card');
+      cards.forEach(function (card) {
+        var name = card.getAttribute('data-name');
+        card.addEventListener('pointerenter', function () { UI.play(name, card, 0.18); });
+        card.addEventListener('click', function () { UI.motion.animate(card, name, { strength: 0.85 }); });
+        card.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); UI.motion.animate(card, name, { strength: 0.85 }); }
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('in-view'); observer.unobserve(entry.target); }
+          });
+        }, { rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.section-head, .feature, .icon-card, .pricing-card, .faq').forEach(function (el) {
+          el.classList.add('reveal');
+          observer.observe(el);
+        });
+      }
+
+      document.querySelectorAll('.faq-head').forEach(function (head) {
+        head.addEventListener('click', function () {
+          var item = head.parentElement;
+          var open = item.getAttribute('data-open') === 'true';
+          document.querySelectorAll('.faq-item').forEach(function (other) { other.setAttribute('data-open', 'false'); });
+          item.setAttribute('data-open', String(!open));
+        });
+      });
+
+      document.getElementById('theme').addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+      });
+
+      function buy(plan) {
+        var notice = document.getElementById('notice');
+        var email = prompt('Email for your licence:');
+        if (!email) return;
+        notice.textContent = 'Opening checkout…';
+        fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ plan: plan, email: email, externalId: email })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data.url) location.href = data.url;
+            else notice.textContent = data.error || 'Checkout unavailable';
+          })
+          .catch(function () { notice.textContent = 'Start the store with npm run serve.'; });
+      }
+      document.querySelectorAll('[data-buy]').forEach(function (button) {
+        button.addEventListener('click', function () { buy(button.getAttribute('data-buy')); });
+      });
+    })();
+  </script>
+</body>
+</html>

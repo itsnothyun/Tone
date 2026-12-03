@@ -1,0 +1,76 @@
+{
+  "name": "unique-icons",
+  "version": "2.0.0",
+  "description": "440 pencil-drawn icons with purpose-driven spatial sound and spring motion",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./react": {
+      "types": "./types/react.d.ts",
+      "import": "./src/react.js"
+    },
+    "./browser": "./dist/unique-icons.js",
+    "./catalog": "./catalog.json",
+    "./archetypes": "./archetypes.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "unique-icons": "./bin/cli.mjs"
+  },
+  "files": [
+    "src",
+    "dist",
+    "types",
+    "bin",
+    "mcp",
+    "icons",
+    "catalog.json",
+    "archetypes.json",
+    "NOTICE",
+    "gallery.html",
+    "designer.html",
+    "scripts"
+  ],
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs && node scripts/build-extra.mjs",
+    "build:catalog": "node scripts/build-catalog.mjs",
+    "build:sketch": "node scripts/sketchify.mjs",
+    "build:foley": "esbuild node_modules/@foleyjs/core/src/foley.js --bundle --format=iife --global-name=Foley --outfile=vendor/foley/foley.iife.js --minify",
+    "build:bundle": "esbuild src/browser-entry.js --bundle --format=iife --outfile=dist/unique-icons.js --minify",
+    "build:designer": "esbuild src/designer.js --bundle --format=iife --outfile=dist/designer.js --minify",
+    "build": "npm run build:data && npm run build:bundle && npm run build:designer",
+    "serve": "node server/polar.mjs",
+    "bundle": "node scripts/bundle-assets.mjs",
+    "check": "node --check kit.js && node --check anim.js && node --check bell.js && node --check bell-sketch.js && node --check engine.js && node --check bin/cli.mjs && node --check mcp/server.mjs && node --check server/polar.mjs && node --check server/verify.mjs && node --check server/store.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "icons",
+    "sketch",
+    "hand-drawn",
+    "spatial-audio",
+    "ui-sounds",
+    "mcp"
+  ],
+  "author": "Unique Icons",
+  "license": "MIT",
+  "dependencies": {
+    "@foleyjs/core": "^2.9.0",
+    "@matita/icons": "^0.7.0"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true }
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "roughjs": "^4.6.6"
+  }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unique Icons · Cue Designer</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 ui-sans-serif, system-ui, sans-serif; }
+    .wrap { max-width:1040px; margin:0 auto; padding:36px 24px 64px; }
+    .eyebrow { font:11px/1 ui-monospace, Menlo, monospace; text-transform:uppercase; letter-spacing:.14em; color:var(--accent); }
+    h1 { font-size:clamp(28px,4vw,42px); letter-spacing:-.03em; margin:10px 0 6px; }
+    .sub { color:var(--dim); margin:0 0 24px; }
+    .top { display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin-bottom:18px; }
+    select, input[type=search] { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:11px 12px; color:var(--ink); font:inherit; }
+    input[type=search] { flex:1 1 200px; }
+    button { font:12px/1 ui-monospace, Menlo, monospace; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:11px 15px; cursor:pointer; }
+    button:hover { border-color:var(--accent); }
+    .cols { display:grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap:16px; }
+    @media (max-width:760px) { .cols { grid-template-columns:1fr; } }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; }
+    .preview { display:flex; gap:18px; align-items:center; margin-bottom:16px; }
+    #preview-icon { width:48px; height:48px; color:var(--accent); }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+    .stat { border:1px solid var(--line); border-radius:10px; padding:10px; }
+    .stat small { display:block; color:var(--dim); font:10px/1.4 ui-monospace, Menlo, monospace; text-transform:uppercase; }
+    .stat b { font-size:15px; }
+    canvas { width:100%; height:96px; display:block; background:#0a0b0e; border-radius:10px; border:1px solid var(--line); }
+    .control { display:grid; grid-template-columns:90px 1fr 46px; gap:10px; align-items:center; margin:10px 0; }
+    .control label { color:var(--dim); font:11px/1 ui-monospace, Menlo, monospace; text-transform:uppercase; }
+    .control output { text-align:right; font:11px/1 ui-monospace, Menlo, monospace; color:var(--accent); }
+    input[type=range] { width:100%; accent-color:var(--accent); }
+    .layer { display:grid; grid-template-columns:24px 52px 1fr; gap:8px; padding:7px 0; border-bottom:1px solid var(--line); font:11px/1.4 ui-monospace, Menlo, monospace; color:var(--dim); }
+    .layer b { color:var(--ink); font-weight:500; }
+    .foot { margin-top:18px; color:var(--dim); font-size:12px; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav"><div class="site-nav-inner">
+    <a class="brand" href="/index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></svg></span>Unique <span class="brand-dim">icons</span></a>
+    <div class="nav-links"><a href="/index.html">Home</a><a href="/showcase.html">Library</a><a href="/gallery.html">Sound + motion</a><a href="/designer.html" aria-current="page">Cue designer</a></div>
+    <div class="nav-right"><button class="pill" id="theme" aria-label="Toggle theme">Theme</button><a class="btn btn-accent" href="/index.html#pricing">Get full access</a></div>
+  </div></nav>
+  <main class="wrap">
+    <div class="eyebrow">Unique Icons · sound design tool</div>
+    <h1>Cue Designer</h1>
+    <p class="sub">Tune a glyph's purpose-driven sound. Every change rebuilds its layer spec; export the result as WAV or copy the override recipe.</p>
+
+    <div class="top">
+      <input type="search" id="q" placeholder="Find an icon by meaning…">
+      <select id="icon"></select>
+      <button id="preview">Preview</button>
+      <button id="wav">Export WAV</button>
+      <button id="json">Copy JSON</button>
+      <button id="reset">Reset</button>
+    </div>
+
+    <div class="cols">
+      <section class="panel">
+        <div class="preview">
+          <div id="preview-icon"></div>
+          <div>
+            <div class="eyebrow" id="archetype">—</div>
+            <div id="keywords" style="color:var(--dim); font-size:12px; margin-top:6px"></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>Duration</small><b id="duration">—</b></div>
+          <div class="stat"><small>Layers</small><b id="layers-count">—</b></div>
+          <div class="stat"><small>Pan</small><b id="pan-label">center</b></div>
+        </div>
+        <canvas id="scope" width="560" height="96"></canvas>
+        <div style="margin-top:18px">
+          <div class="control"><label for="pitch">Pitch</label><input id="pitch" type="range" min="0.7" max="1.4" step="0.01" value="1"><output id="pitch-value"></output></div>
+          <div class="control"><label for="brightness">Brightness</label><input id="brightness" type="range" min="0.6" max="1.5" step="0.01" value="1"><output id="brightness-value"></output></div>
+          <div class="control"><label for="decay">Decay</label><input id="decay" type="range" min="0.5" max="2" step="0.01" value="1"><output id="decay-value"></output></div>
+          <div class="control"><label for="attack">Attack</label><input id="attack" type="range" min="0.3" max="3" step="0.01" value="1"><output id="attack-value"></output></div>
+          <div class="control"><label for="send">Space</label><input id="send" type="range" min="0" max="0.5" step="0.01" value="0.16"><output id="send-value"></output></div>
+          <div class="control"><label for="level">Level</label><input id="level" type="range" min="0.4" max="1.2" step="0.01" value="1"><output id="level-value"></output></div>
+          <div class="control"><label for="spread">Spread</label><input id="spread" type="range" min="0" max="2" step="0.01" value="1"><output id="spread-value"></output></div>
+          <div class="control"><label for="x">Pan X</label><input id="x" type="range" min="0" max="1" step="0.01" value="0.5"><output id="x-value"></output></div>
+          <div class="control"><label for="y">Pan Y</label><input id="y" type="range" min="0" max="1" step="0.01" value="0.5"><output id="y-value"></output></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="eyebrow" style="margin-bottom:10px">Layer recipe</div>
+        <div id="layers"></div>
+        <div class="foot">The base sound comes from the icon's archetype — bell, thump, scan, lift, latch and 35 more. Per-icon pitch, level, decay and partial detune are derived from its name.</div>
+      </section>
+    </div>
+  </main>
+  <script>
+    document.getElementById('theme').addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+    });
+  </script>
+  <script src="dist/designer.js"></script>
+</body>
+</html>

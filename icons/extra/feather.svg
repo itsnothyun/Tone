@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <g data-part="feather">
+    <path d="M18.5 4.8c-6.1.2-11 4.2-12.4 9.9-.4 1.7-.6 3-1.1 4.1 1.1-.5 2.4-.7 4.1-1.1 5.7-1.4 9.7-6.3 9.9-12.4v-.5Z"/>
+    <path d="M5 18.8 19 5" data-part="quill"/>
+    <path d="M8.3 15.5 11 12.8m0 0 3.2-3.2m0 0 2.6-2.6" data-part="barbs"/>
+  </g>
+</svg>

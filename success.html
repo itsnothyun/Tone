@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unique Icons · purchase complete</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0c0d10; --panel:#15171c; --ink:#f2f2f0; --dim:#8b8f99; --line:#272a31; --accent:#d9a441; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.6 ui-sans-serif, system-ui, sans-serif; display:grid; place-items:center; min-height:100vh; padding:24px; }
+    main { max-width:560px; }
+    h1 { letter-spacing:-.03em; font-size:34px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px; margin-top:18px; }
+    code { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Thank you</h1>
+    <p style="color:var(--dim)">Payment is confirmed by Polar's webhook, not by this page. Checking your licence now…</p>
+    <div class="card" id="status">Checking…</div>
+  </main>
+  <script>
+    (function () {
+      var id = new URLSearchParams(location.search).get('customer');
+      var box = document.getElementById('status');
+      if (!id) { box.textContent = 'No customer reference in the URL.'; return; }
+      var tries = 0;
+      function check() {
+        fetch('/api/access?externalId=' + encodeURIComponent(id))
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data.entitlement && data.entitlement.status === 'active') {
+              box.innerHTML = 'Licence active · <code>' + data.entitlement.plan + '</code><br>Your download and licence key are in the Polar receipt email.';
+            } else if (++tries < 12) {
+              setTimeout(check, 2000);
+            } else {
+              box.textContent = 'Still processing. Refresh this page in a moment.';
+            }
+          })
+          .catch(function () { box.textContent = 'Store server is not running.'; });
+      }
+      check();
+    })();
+  </script>
+</body>
+</html>

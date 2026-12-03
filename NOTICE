@@ -1,0 +1,22 @@
+Unique Icons — third-party notices
+
+This kit vendors open-source components. Their licenses are preserved in full
+beside the vendored copies. The additions made here (branding, catalog, gallery,
+spatial-audio mapping, sketch conversion) are original work.
+
+matita-dev/icons v0.7.0 — 440 pencil-style glyphs, SVG files and UMD renderer
+Source: https://github.com/matita-dev/icons
+License: MIT. Copyright (c) 2026 matita.dev
+Full text: vendor/matita/LICENSE
+Vendored: vendor/matita/sketch-icons.min.js, icons/matita/{ink,pencil,exact}/
+
+@foleyjs/core v2.9.0 — 28 synthesized UI cues with stereo and HRTF 3D placement
+Source: https://github.com/eakbulut/foley
+License: MIT. Copyright (c) 2026 eakbulut and Foley contributors
+Full text: vendor/foley/LICENSE
+Vendored: vendor/foley/foley.js, vendor/foley/foley.iife.js (esbuild IIFE bundle)
+
+roughjs — deterministic hand-drawn path generation
+Source: https://github.com/rough-stuff/rough
+License: MIT. Copyright (c) Preet Shihn
+Installed as a development dependency; used by scripts/sketchify.mjs only.
