@@ -1,4 +1,4 @@
-import { ICONS, svg } from './core.js';
+import { ICONS, svg, search } from './core.js';
 import { specFor, soundMeta, play, renderWav, analyser, configure } from './audio.js';
 import { ARCHETYPES } from './archetypes.js';
 
@@ -61,7 +61,7 @@ function drawWaveform() {
   const width = canvas.width;
   const height = canvas.height;
   context.clearRect(0, 0, width, height);
-  context.strokeStyle = '#d9a441';
+  context.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#fefefe';
   context.lineWidth = 1.5;
   context.beginPath();
   node.getByteTimeDomainData(data);
@@ -95,57 +95,88 @@ async function exportWav() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function copyJson() {
+function flash(button, text) {
+  const original = button.dataset.label || button.textContent;
+  button.dataset.label = original;
+  button.textContent = text;
+  clearTimeout(button._timer);
+  button._timer = setTimeout(() => { button.textContent = original; }, 1200);
+}
+
+function copyJson(event) {
   const payload = JSON.stringify({ name: state.name, overrides: overrides() }, null, 2);
-  navigator.clipboard && navigator.clipboard.writeText(payload);
+  if (!navigator.clipboard) return flash(event.currentTarget, 'Copy failed');
+  const button = event.currentTarget;
+  navigator.clipboard.writeText(payload).then(() => flash(button, 'Copied'), () => flash(button, 'Copy failed'));
+}
+
+function panLabel() {
+  const x = state.x;
+  const side = x < 0.42 ? 'left' : x > 0.58 ? 'right' : 'center';
+  document.getElementById('pan-label').textContent = side === 'center' ? 'center' : side + ' ' + Math.round(Math.abs(x - 0.5) * 200) + '%';
+}
+
+function fillSelect(entries) {
+  const select = document.getElementById('icon');
+  select.innerHTML = entries.map((icon) => `<option value="${icon.name}">${icon.name} · ${ARCHETYPES[icon.name] || 'click'}</option>`).join('');
 }
 
 function init() {
   configure({ volume: 0.6, space: 0.16 });
   const select = document.getElementById('icon');
-  select.innerHTML = ICONS.map((icon) => `<option value="${icon.name}">${icon.name} · ${ARCHETYPES[icon.name] || 'click'}</option>`).join('');
+  fillSelect(ICONS);
   select.value = state.name;
   select.addEventListener('change', () => {
     state.name = select.value;
     renderMeta();
   });
 
+  // Search narrows the list (ranked) and selects the best match.
   const searchInput = document.getElementById('q');
   searchInput.addEventListener('input', () => {
-    const query = searchInput.value.trim().toLowerCase();
-    const first = ICONS.find((icon) => icon.name.includes(query) || icon.keywords.some((word) => word.includes(query)));
-    if (first) {
-      state.name = first.name;
-      select.value = first.name;
-      renderMeta();
-    }
+    const results = searchInput.value.trim() ? search(searchInput.value) : ICONS;
+    if (!results.length) return;
+    fillSelect(results);
+    state.name = results.some((icon) => icon.name === state.name) && !searchInput.value.trim() ? state.name : results[0].name;
+    select.value = state.name;
+    renderMeta();
   });
 
+  const SOUND_KEYS = Object.keys(defaults);
   document.querySelectorAll('input[type=range]').forEach((slider) => {
     const key = slider.id;
     const output = document.getElementById(key + '-value');
-    const sync = () => {
+    slider.addEventListener('input', () => {
       const value = Number(slider.value);
-      state.overrides[key] = key === 'send' ? value : value;
-      if (key === 'send' && value === 0) delete state.overrides.send;
       output.textContent = value.toFixed(2);
+      if (key === 'x' || key === 'y') {
+        state[key] = value;
+        panLabel();
+        return;
+      }
+      if (!SOUND_KEYS.includes(key)) return;
+      state.overrides[key] = value;
       renderMeta();
-    };
-    slider.addEventListener('input', sync);
+    });
     output.textContent = Number(slider.value).toFixed(2);
   });
 
-  document.getElementById('x').addEventListener('input', (event) => { state.x = Number(event.target.value); });
-  document.getElementById('y').addEventListener('input', (event) => { state.y = Number(event.target.value); });
   document.getElementById('preview').addEventListener('click', preview);
   document.getElementById('wav').addEventListener('click', exportWav);
   document.getElementById('json').addEventListener('click', copyJson);
   document.getElementById('reset').addEventListener('click', () => {
     state.overrides = { ...defaults };
-    document.querySelectorAll('input[type=range]').forEach((slider) => { slider.value = state.overrides[slider.id] || 0; });
+    state.x = 0.5;
+    state.y = 0.5;
+    document.querySelectorAll('input[type=range]').forEach((slider) => {
+      slider.value = slider.defaultValue;
+      document.getElementById(slider.id + '-value').textContent = Number(slider.value).toFixed(2);
+    });
+    panLabel();
     renderMeta();
   });
 
+  panLabel();
   renderMeta();
   drawWaveform();
 }

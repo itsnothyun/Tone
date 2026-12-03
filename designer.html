@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tone · Cue Designer</title>
   <link rel="stylesheet" href="site.css">
+  <script src="site.js"></script>
   <style>
     * { box-sizing: border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 ui-sans-serif, system-ui, sans-serif; }
@@ -26,7 +27,7 @@
     .stat { border:1px solid var(--line); border-radius:10px; padding:10px; }
     .stat small { display:block; color:var(--dim); font:10px/1.4 ui-monospace, Menlo, monospace; text-transform:uppercase; }
     .stat b { font-size:15px; }
-    canvas { width:100%; height:96px; display:block; background:#0a0b0e; border-radius:10px; border:1px solid var(--line); }
+    canvas { width:100%; height:96px; display:block; background:var(--panel-2); border-radius:10px; border:1px solid var(--line); }
     .control { display:grid; grid-template-columns:90px 1fr 46px; gap:10px; align-items:center; margin:10px 0; }
     .control label { color:var(--dim); font:11px/1 ui-monospace, Menlo, monospace; text-transform:uppercase; }
     .control output { text-align:right; font:11px/1 ui-monospace, Menlo, monospace; color:var(--accent); }
@@ -48,8 +49,8 @@
     <p class="sub">Tune a glyph's purpose-driven sound. Every change rebuilds its layer spec; export the result as WAV or copy the override recipe.</p>
 
     <div class="top">
-      <input type="search" id="q" placeholder="Find an icon by meaning…">
-      <select id="icon"></select>
+      <input type="search" id="q" placeholder="Find an icon by meaning…" autocomplete="off" aria-label="Search icons">
+      <select id="icon" aria-label="Icon"></select>
       <button id="preview">Preview</button>
       <button id="wav">Export WAV</button>
       <button id="json">Copy JSON</button>
@@ -70,7 +71,7 @@
           <div class="stat"><small>Layers</small><b id="layers-count">—</b></div>
           <div class="stat"><small>Pan</small><b id="pan-label">center</b></div>
         </div>
-        <canvas id="scope" width="560" height="96"></canvas>
+        <canvas id="scope" width="560" height="96" role="img" aria-label="Waveform of the last preview"></canvas>
         <div style="margin-top:18px">
           <div class="control"><label for="pitch">Pitch</label><input id="pitch" type="range" min="0.7" max="1.4" step="0.01" value="1"><output id="pitch-value"></output></div>
           <div class="control"><label for="brightness">Brightness</label><input id="brightness" type="range" min="0.6" max="1.5" step="0.01" value="1"><output id="brightness-value"></output></div>
@@ -90,12 +91,6 @@
       </section>
     </div>
   </main>
-  <script>
-    document.getElementById('theme').addEventListener('click', function () {
-      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-    });
-  </script>
   <script src="dist/designer.js"></script>
 </body>
 </html>
