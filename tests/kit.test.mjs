@@ -6,7 +6,7 @@ import { ARCHETYPES } from '../src/archetypes.js';
 import { ARCHETYPE_NAMES, RECIPES } from '../src/recipes.js';
 import { specFor, soundMeta } from '../src/audio.js';
 import { signature } from '../src/motion.js';
-import { hasIcon } from '../src/core.js';
+import { hasIcon, describe } from '../src/core.js';
 import { PALETTE, colorFor } from '../src/colors.js';
 
 test('catalog and archetypes cover the same 450 icons', () => {
@@ -101,4 +101,39 @@ test('CLI lists, searches, describes and exports', () => {
   assert.ok(execFileSync('node', [cli, 'search', 'bell'], { encoding: 'utf8' }).includes('bell'));
   assert.ok(execFileSync('node', [cli, 'sound', 'bell'], { encoding: 'utf8' }).includes('bell'));
   assert.ok(execFileSync('node', [cli, 'archetypes'], { encoding: 'utf8' }).includes('scan'));
+});
+
+test('search ranks exact and prefix name matches first and accepts aliases', () => {
+  const arrow = search('arrow').map((icon) => icon.name);
+  assert.ok(arrow.slice(0, 8).every((name) => name.startsWith('arrow-')), arrow.slice(0, 8).join(','));
+  assert.equal(search('bell')[0].name, 'bell');
+  assert.equal(search('house')[0].name, 'home');
+  assert.equal(search('cog')[0].name, 'settings');
+  assert.equal(search('arrow up')[0].name, 'arrow-up');
+});
+
+test('aliases resolve for describe and svg', () => {
+  const house = describe('house');
+  assert.equal(house.name, 'home');
+  assert.ok(house.aliases.includes('house'));
+  assert.equal(svg('house'), svg('home'));
+  assert.equal(describe('nope'), null);
+});
+
+test('original glyphs honour title, colour and stroke width like Matita glyphs', () => {
+  const plain = svg('feather');
+  assert.ok(plain.includes('aria-hidden="true"'));
+  const labelled = svg('feather', { title: 'Write <now>', color: '#123456', strokeWidth: 2 });
+  assert.ok(labelled.includes('role="img"') && labelled.includes('aria-label="Write &lt;now&gt;"'));
+  assert.ok(labelled.includes('<title>Write &lt;now&gt;</title>'));
+  assert.ok(labelled.includes('stroke="#123456"') && labelled.includes('stroke-width="2"'));
+});
+
+test('mono tone keeps every finish on currentColor', () => {
+  for (const style of ['solid', 'duotone', 'glass']) {
+    const mono = svg('bell', { style, tone: 'mono' });
+    assert.ok(!/#[0-9a-f]{6}/i.test(mono), style + ' mono has a hex colour');
+    assert.notEqual(mono, svg('bell'), style + ' mono equals ink');
+    assert.ok(/#[0-9a-f]{6}/i.test(svg('bell', { style })), style + ' colour lost its palette');
+  }
 });

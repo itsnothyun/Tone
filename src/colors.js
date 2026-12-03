@@ -17,8 +17,33 @@ export function colorFor(name) {
   return PALETTE[hash(name) % PALETTE.length];
 }
 
-export function styleSvg(markup, style, name) {
-  if (!style || style === 'ink' || style === 'pencil') return markup;
+export const TONES = ['colour', 'mono'];
+
+// Mono keeps every layer on currentColor and separates them with opacity only,
+// so a finish follows the text colour and both light and dark themes.
+function styleMono(markup, style) {
+  if (style === 'solid') return markup.replace(/fill="none"/g, 'fill="currentColor"');
+  if (style === 'duotone') {
+    let index = 0;
+    return markup.replace(/<path\b([^>]*?)(\/?)>/g, (_match, attrs, slash) => {
+      const closed = /Z/i.test(attrs);
+      const fill = closed ? ' fill="currentColor" fill-opacity="' + (index % 2 ? '.32' : '.14') + '"' : '';
+      const stroke = index % 2 ? ' stroke-opacity=".62"' : '';
+      index++;
+      return '<path' + attrs + fill + stroke + slash + '>';
+    });
+  }
+  if (style === 'glass') {
+    return markup
+      .replace(/fill="none"/g, 'fill="currentColor" fill-opacity=".1"')
+      .replace(/<svg\b([^>]*)>/, '<svg$1><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="currentColor" opacity=".08"/>');
+  }
+  return markup;
+}
+
+export function styleSvg(markup, style, name, tone) {
+  if (!style || style === 'ink' || style === 'pencil' || style === 'outline') return markup;
+  if (tone === 'mono') return styleMono(markup, style);
   const color = colorFor(name);
   let out = markup.replace(/stroke="currentColor"/g, 'stroke="' + color.ink + '"');
 
