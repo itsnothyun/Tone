@@ -46,10 +46,33 @@ function json(response, status, payload) {
   response.end(body);
 }
 
+const MAX_BODY = 1024 * 1024;
+
+function httpError(status, message) {
+  return Object.assign(new Error(message), { status });
+}
+
 async function body(request) {
   const chunks = [];
-  for await (const chunk of request) chunks.push(chunk);
+  let size = 0;
+  for await (const chunk of request) {
+    size += chunk.length;
+    if (size > MAX_BODY) throw httpError(413, 'request body too large');
+    chunks.push(chunk);
+  }
   return Buffer.concat(chunks).toString('utf8');
+}
+
+async function readJson(request) {
+  const raw = await body(request);
+  if (!raw.trim()) return {};
+  try {
+    const value = JSON.parse(raw);
+    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('not an object');
+    return value;
+  } catch (error) {
+    throw httpError(400, 'request body must be a JSON object');
+  }
 }
 
 const types = {
@@ -61,7 +84,8 @@ const types = {
 };
 
 async function serveStatic(response, pathname) {
-  const allowed = /^\/(index|showcase|gallery|success|designer)\.html$|^\/(site)\.css$|^\/dist\/[\w.-]+$|^\/(catalog|archetypes|extra)\.json$|^\/icons\/[\w./-]+\.svg$|^\/vendor\/[\w./-]+$/;
+  if (pathname === '/') pathname = '/index.html';
+  const allowed = /^\/(index|showcase|gallery|success|designer)\.html$|^\/(site)\.(css|js)$|^\/dist\/[\w.-]+$|^\/(catalog|archetypes|extra)\.json$|^\/icons\/[\w./-]+\.svg$|^\/vendor\/[\w./-]+$/;
   if (!allowed.test(pathname)) {
     json(response, 404, { error: 'not found' });
     return;
@@ -96,7 +120,7 @@ const server = http.createServer(async (request, response) => {
     }
 
     if (request.method === 'POST' && url.pathname === '/api/checkout') {
-      const input = JSON.parse((await body(request)) || '{}');
+      const input = await readJson(request);
       const plan = String(input.plan || 'personal');
       const product = config.products[plan];
       if (!product) {
@@ -178,7 +202,7 @@ const server = http.createServer(async (request, response) => {
         json(response, 400, { error: 'POLAR_ORGANIZATION_ID is not configured' });
         return;
       }
-      const input = JSON.parse((await body(request)) || '{}');
+      const input = await readJson(request);
       if (!input.key) {
         json(response, 400, { error: 'key is required' });
         return;
@@ -201,7 +225,11 @@ const server = http.createServer(async (request, response) => {
     }
     json(response, 405, { error: 'method not allowed' });
   } catch (error) {
-    json(response, 500, { error: error.message });
+    if (error.status) json(response, error.status, { error: error.message });
+    else {
+      process.stderr.write('Request failed: ' + (error.stack || error.message) + '\n');
+      json(response, 500, { error: 'internal error' });
+    }
   }
 });
 
