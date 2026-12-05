@@ -1,6 +1,11 @@
 <p align="center">
-  <img src="docs/brand/header.png" width="640" alt="Tone: icon and dot-matrix name">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/mark-dark.svg">
+    <img src="docs/brand/mark-light.svg" width="120" alt="">
+  </picture>
 </p>
+
+<h1 align="center">Tone</h1>
 
 <p align="center">Icons that move, sound and mean something.</p>
 
@@ -110,7 +115,7 @@ for Polar checkout; entitlements are stored in `data/` (or `TONE_DATA_DIR`).
 | `tests/` | `node --test` suites |
 | `research_notes/`, `reports/` | Our research notes on icon sound design |
 | `kit.js`, `anim.js`, `engine.js`, `bell.js`, `bell-sketch.js` | Version 1 globals, kept for reference; no page loads them |
-| `docs/brand/` | Icon masters (`symbol.svg`, `icon.svg`, `icon-full-bleed.svg`), `icon.png`, `header.png`, web icons, and `concepts.png` |
+| `docs/brand/` | Icon masters (`symbol.svg`, `icon.svg`, `icon-full-bleed.svg`), `icon.png`, the transparent README mark (`mark-light.svg`, `mark-dark.svg`), web icons, and `concepts.png` |
 | `ENHANCEMENTS.md` | Current state, ranked improvements and what was built |
 | `CHANGELOG.md` | Release notes |
 
