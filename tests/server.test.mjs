@@ -54,3 +54,12 @@ test('concurrent webhooks are all stored', async () => {
   assert.equal(Object.keys(stored.customers).length, 12);
   assert.equal(stored.processed.length, 12);
 });
+
+test('every page links a favicon the server actually serves', async () => {
+  for (const page of ['index', 'showcase', 'gallery', 'designer', 'success']) {
+    const html = readFileSync(page + '.html', 'utf8');
+    const links = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"/g)];
+    assert.equal(links.length, 3, page);
+    for (const [, href] of links) assert.equal((await fetch(base + '/' + href)).status, 200, href);
+  }
+});

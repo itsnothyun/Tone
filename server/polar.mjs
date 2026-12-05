@@ -80,12 +80,14 @@ const types = {
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.png': 'image/png',
   '.css': 'text/css; charset=utf-8'
 };
 
 async function serveStatic(response, pathname) {
   if (pathname === '/') pathname = '/index.html';
-  const allowed = /^\/(index|showcase|gallery|success|designer)\.html$|^\/(site)\.(css|js)$|^\/dist\/[\w.-]+$|^\/(catalog|archetypes|extra)\.json$|^\/icons\/[\w./-]+\.svg$|^\/vendor\/[\w./-]+$/;
+  const allowed = /^\/(index|showcase|gallery|success|designer)\.html$|^\/(site)\.(css|js)$|^\/dist\/[\w.-]+$|^\/(catalog|archetypes|extra)\.json$|^\/icons\/[\w./-]+\.svg$|^\/vendor\/[\w./-]+$|^\/docs\/brand\/(icon\.svg|web\/(favicon\.ico|apple-touch-icon\.png))$/;
   if (!allowed.test(pathname)) {
     json(response, 404, { error: 'not found' });
     return;

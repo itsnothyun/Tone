@@ -35,6 +35,8 @@
     "catalog.json",
     "archetypes.json",
     "NOTICE",
+    "docs/brand/icon.svg",
+    "docs/brand/web",
     "gallery.html",
     "designer.html",
     "scripts"
