@@ -6,7 +6,6 @@
   var root = document.documentElement;
   var THEME_KEY = 'tone-theme';
   var MUTE_KEY = 'tone-muted';
-  var LEGACY_MUTE_KEY = 'unique-icons-muted';
 
   function read(key) {
     try { return global.localStorage.getItem(key); } catch (error) { return null; }
@@ -35,9 +34,7 @@
   }
 
   function muted() {
-    var value = read(MUTE_KEY);
-    if (value == null) value = read(LEGACY_MUTE_KEY);
-    return value === 'true';
+    return read(MUTE_KEY) === 'true';
   }
 
   // Wire a Sound on/off pill to Foley and remember the choice across pages.

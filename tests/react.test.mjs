@@ -10,7 +10,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const React = await import('react');
 const { createRoot } = await import('react-dom/client');
 const { act } = React;
-const { ToneIcon, UniqueIcon, useToneIcon, useUniqueIcon } = await import('../src/react.js');
+const { ToneIcon, useToneIcon } = await import('../src/react.js');
 
 test('ToneIcon renders with inline overrides without a render loop', async () => {
   const container = document.createElement('div');
@@ -44,14 +44,12 @@ test('hook meta follows overrides from the first render', async () => {
   await act(async () => root.unmount());
 });
 
-test('title gives the icon an accessible name; old names still work', async () => {
+test('title gives the icon an accessible name', async () => {
   const container = document.createElement('div');
   const root = createRoot(container);
   await act(async () => { root.render(React.createElement(ToneIcon, { name: 'feather', title: 'Write' })); });
   const span = container.querySelector('span');
   assert.equal(span.getAttribute('role'), 'img');
   assert.equal(span.getAttribute('aria-label'), 'Write');
-  assert.equal(UniqueIcon, ToneIcon);
-  assert.equal(useUniqueIcon, useToneIcon);
   await act(async () => root.unmount());
 });

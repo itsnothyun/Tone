@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  var catalog = global.UNIQUE_ICONS_CATALOG;
+  var catalog = global.TONE_CATALOG;
   var foley = global.Foley;
   var matita = global.SketchIcons;
   var aliases = (matita && matita.ALIASES) || {};
@@ -167,7 +167,7 @@
     });
   }
 
-  global.UniqueIcons = {
+  global.ToneIcons = {
     name: catalog.name,
     version: '1.0.0',
     source: catalog.source,

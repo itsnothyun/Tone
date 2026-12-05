@@ -23,5 +23,5 @@ const payload = {
 };
 
 writeFileSync('catalog.json', JSON.stringify(payload, null, 2) + '\n');
-writeFileSync('catalog.js', 'window.UNIQUE_ICONS_CATALOG = ' + JSON.stringify(payload) + ';\n');
+writeFileSync('catalog.js', 'window.TONE_CATALOG = ' + JSON.stringify(payload) + ';\n');
 console.log('catalog:', catalog.length, 'icons');

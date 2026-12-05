@@ -1,6 +1,6 @@
 {
   "name": "tone-icons",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "description": "Tone: 450 pencil-drawn icons with purpose-driven spatial sound, spring motion and mono or colour finishes",
   "type": "module",
   "main": "./src/index.js",
@@ -20,8 +20,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "tone-icons": "./bin/cli.mjs",
-    "unique-icons": "./bin/cli.mjs"
+    "tone-icons": "./bin/cli.mjs"
   },
   "files": [
     "src",

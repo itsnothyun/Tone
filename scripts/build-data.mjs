@@ -5,8 +5,8 @@ mkdirSync('src', { recursive: true });
 const catalog = JSON.parse(readFileSync('catalog.json', 'utf8'));
 const archetypes = JSON.parse(readFileSync('archetypes.json', 'utf8'));
 
-writeFileSync('catalog.js', 'window.UNIQUE_ICONS_CATALOG = ' + JSON.stringify(catalog) + ';\n');
-writeFileSync('archetypes.js', 'window.UNIQUE_ICONS_ARCHETYPES = ' + JSON.stringify(archetypes) + ';\n');
+writeFileSync('catalog.js', 'window.TONE_CATALOG = ' + JSON.stringify(catalog) + ';\n');
+writeFileSync('archetypes.js', 'window.TONE_ARCHETYPES = ' + JSON.stringify(archetypes) + ';\n');
 writeFileSync('src/catalog.js', 'export const CATALOG = ' + JSON.stringify(catalog) + ';\n');
 writeFileSync('src/archetypes.js', 'export const ARCHETYPES = ' + JSON.stringify(archetypes) + ';\n');
 

@@ -67,8 +67,3 @@ export function ToneIcon({
     dangerouslySetInnerHTML: { __html: icon.markup }
   });
 }
-
-/** @deprecated Use useToneIcon. Kept from Unique Icons 2.0. */
-export const useUniqueIcon = useToneIcon;
-/** @deprecated Use ToneIcon. Kept from Unique Icons 2.0. */
-export const UniqueIcon = ToneIcon;

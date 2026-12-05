@@ -1,13 +1,13 @@
 (function (global) {
   'use strict';
 
-  var UI = global.UniqueIcons;
+  var Tone = global.ToneIcons;
   var reduced = global.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var boilTimer = null;
   var boiledCard = null;
 
   function signature(name) {
-    var h = UI.hash(name);
+    var h = Tone.hash(name);
     return {
       direction: (h & 1) ? 1 : -1,
       angle: 4 + ((h >>> 1) & 11),
@@ -63,10 +63,10 @@
     if (reduced) return;
     stopBoil();
     var svg = card.querySelector('svg');
-    var turbulence = document.getElementById('ui-boil-turb');
+    var turbulence = document.getElementById('tone-boil-turb');
     if (!svg || !turbulence) return;
     boiledCard = card;
-    svg.style.filter = 'url(#ui-boil)';
+    svg.style.filter = 'url(#tone-boil)';
     var frames = 0;
     var seed = 1;
     boilTimer = global.setInterval(function () {
@@ -92,11 +92,11 @@
     var sig = signature(name);
     drawIn(svg, sig.duration * 0.72);
     bounce(svg, sig);
-    UI.play(name, card, strength);
-    global.setTimeout(function () { UI.play(name, card, strength * 0.28); }, Math.round(sig.duration * 0.42));
+    Tone.play(name, card, strength);
+    global.setTimeout(function () { Tone.play(name, card, strength * 0.28); }, Math.round(sig.duration * 0.42));
   }
 
-  UI.motion = {
+  Tone.motion = {
     signature: signature,
     drawIn: drawIn,
     bounce: bounce,

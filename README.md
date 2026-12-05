@@ -23,8 +23,6 @@ It ships as an ES module with TypeScript types, a React component, a browser bun
 MCP server for coding agents, plus four demo pages (landing, library, sound and motion gallery, cue
 designer).
 
-Tone was formerly called **Unique Icons**; the old names still work (see [Renamed](#renamed)).
-
 ## Install
 
 Tone is not published to npm yet. Install it from GitHub:
@@ -114,17 +112,7 @@ for Polar checkout; entitlements are stored in `data/` (or `TONE_DATA_DIR`).
 | `kit.js`, `anim.js`, `engine.js`, `bell.js`, `bell-sketch.js` | Version 1 globals, kept for reference; no page loads them |
 | `docs/brand/` | Icon masters (`symbol.svg`, `icon.svg`, `icon-full-bleed.svg`), `icon.png`, `header.png`, web icons, and `concepts.png` |
 | `ENHANCEMENTS.md` | Current state, ranked improvements and what was built |
-
-## Renamed
-
-| Before | Now |
-| --- | --- |
-| `unique-icons` package | `tone-icons` |
-| `unique-icons` command | `tone-icons` (old command still works, prints a note) |
-| `UniqueIcon`, `useUniqueIcon` | `ToneIcon`, `useToneIcon` (old names are aliases) |
-| `window.UniqueIcons` | `window.ToneIcons` (old global kept) |
-| `dist/unique-icons.js` | `dist/tone.js` |
-| MCP server `unique-icons` | `tone` |
+| `CHANGELOG.md` | Release notes |
 
 ## Credits and licences
 

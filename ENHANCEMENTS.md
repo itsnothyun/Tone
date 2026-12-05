@@ -1,8 +1,7 @@
-# Tone (formerly Unique Icons): state of the kit and ranked enhancements
+# Tone: state of the kit and ranked enhancements
 
 Written 2026-12-03 after reading every source file, running the tests, building the bundles and
-opening all four pages in headless Chrome. The product was renamed from Unique Icons to **Tone**
-during this pass (npm name `tone-icons`); old names are kept as aliases (see "Rename" below).
+opening all four pages in headless Chrome.
 
 ## 1. Current state
 
@@ -14,9 +13,9 @@ during this pass (npm name `tone-icons`); old names are kept as aliases (see "Re
 | Core API | `src/core.js`, `src/colors.js`, `src/hash.js` | `search`, `svg`, `resolve`, `hasIcon`, `describe`; four finishes (ink, solid, duotone, glass) coloured from a 10-entry palette chosen by FNV hash of the name. |
 | Sound | `src/audio.js`, `src/recipes.js`, `src/spec.js`, `archetypes.json` | 39 archetype recipes; per-icon spec derived from the name hash and keywords, played through `@foleyjs/core` with HRTF placement. |
 | Motion | `src/motion.js` | `MotionBus` (contact/peak/settle/end) drives draw-in, bounce and the two sound strikes; honours `prefers-reduced-motion`. |
-| React | `src/react.js`, `types/react.d.ts` | `useUniqueIcon` hook and `UniqueIcon` component. |
+| React | `src/react.js`, `types/react.d.ts` | `useToneIcon` hook and `ToneIcon` component. |
 | CLI / MCP | `bin/cli.mjs`, `mcp/server.mjs` | list, search, show, add, sound, archetypes; stdio JSON-RPC MCP server with 6 tools. |
-| Pages | `index.html`, `showcase.html`, `gallery.html`, `designer.html`, `success.html`, `site.css` | Landing page, finish library, sound + motion gallery, cue designer. Browser bundle `dist/unique-icons.js` (IIFE, 324 KB). |
+| Pages | `index.html`, `showcase.html`, `gallery.html`, `designer.html`, `success.html`, `site.css` | Landing page, finish library, sound + motion gallery, cue designer. Browser bundle `dist/tone.js` (IIFE, 324 KB). |
 | Store | `server/polar.mjs`, `server/verify.mjs`, `server/store.mjs` | Static server + Polar checkout, Standard-Webhooks verification, JSON-file entitlement store. |
 | Legacy | `kit.js`, `anim.js`, `engine.js`, `bell.js`, `bell-sketch.js` (root) | v1 globals. No page loads them; only `npm run check` touches them. |
 
@@ -32,10 +31,10 @@ during this pass (npm name `tone-icons`); old names are kept as aliases (see "Re
 ### What is rough or broken (evidence)
 
 1. **React hook re-render loop.** `src/react.js:10` runs `setMeta(soundMeta(...))` in an effect keyed
-   on `options.overrides`. Passing overrides inline (`<UniqueIcon overrides={{ pitch: 1.1 }} />`)
+   on `options.overrides`. Passing overrides inline (`<ToneIcon overrides={{ pitch: 1.1 }} />`)
    makes a new object every render, so the effect sets new state every render: an infinite loop.
    The initial state also ignores `overrides`.
-2. **Icons have no accessible name option in React.** `UniqueIcon` renders a bare `<span>` with the
+2. **Icons have no accessible name option in React.** `ToneIcon` renders a bare `<span>` with the
    SVG; no `title`/`aria-label` prop, and the 10 original glyphs (`src/core.js:36`) ignore
    `title`, `color` and `strokeWidth` and are not `aria-hidden` when decorative (Matita glyphs are).
 3. **Search is unranked.** `search('arrow')` (`src/core.js:12`) returns `filter` before
@@ -79,7 +78,7 @@ Score = value for effort. "Built" marks what this pass shipped.
 
 | # | Improvement | Kind | Evidence | Status |
 | - | --- | --- | --- | --- |
-| 1 | Rename to Tone with backwards-compatible aliases | product | owner request | Built |
+| 1 | Ship as Tone (`tone-icons`) | product | owner request | Built |
 | 2 | Fix React hook loop, honour initial overrides, add `title` for an accessible name | correctness, a11y | rough #1, #2 | Built |
 | 3 | Ranked search (exact > prefix > name word > keyword) + alias lookup in `search`/`describe` | correctness, DX | rough #3 | Built |
 | 4 | Mono tone for every finish (`svg(name, { style, tone: 'mono' })`) using `currentColor`, with a Colour/Mono switch on the library page, remembered, and linkable (`showcase.html?finish=glass&tone=mono&q=bell`) | feature, brand | rough #15 | Built |
@@ -90,13 +89,13 @@ Score = value for effort. "Built" marks what this pass shipped.
 | 9 | Shared theme: persisted across pages, follows `prefers-color-scheme` until the user picks | polish | rough #9 | Built |
 | 10 | Inline email field in pricing instead of `prompt()`; "Get full access" scrolls to it and focuses it; FAQ buttons expose `aria-expanded` | polish, a11y | rough #10 | Built |
 | 11 | Cue designer fixes (reset, pan, JSON, themed scope, copy feedback) | correctness, polish | rough #11 | Built |
-| 12 | Types complete (`motion`, `icons`, `names`, `describe`, new Tone names, `tone` option) | DX | rough #12 | Built |
+| 12 | Types complete (`motion`, `icons`, `names`, `describe`, `tone` option) | DX | rough #12 | Built |
 | 13 | Single-source version (`src/version.js`, test-checked against package.json); CLI `--version`, `--finish`, `--mono`, multi-word search, quiet EPIPE | DX | rough #13 | Built |
 | 14 | Visible keyboard focus rings on cards, pills and buttons | a11y | no `:focus-visible` rule for gallery buttons | Built |
 | 15 | Honest "works with" line (ESM, React, browser bundle, CLI, MCP) | trust | rough #14 | Built (owner 2026-12-03) |
 | 15b | Monochrome by default: mono finishes on every page, grey/ink accent replaces the blue `#0071fc`; Colour/Mono switch stays, defaulting to Mono | brand | rough #15, decisions 2 and 5 | Built (owner 2026-12-03) |
 | 16 | Use `standard-webhooks` package instead of hand-rolled verify | maintenance | `server/verify.mjs` | Later: current code is tested and correct; swap if more webhook types are added |
-| 16b | README with usage, rename table and dev commands (there was none) | docs | no README in repo | Built |
+| 16b | README with usage and dev commands (there was none) | docs | no README in repo | Built |
 | 17 | Fuzzy search (typo tolerance) with uFuzzy | feature | `search('serch')` finds nothing | Later |
 | 18 | SVGO pass on the 10 originals and a sprite build | perf | `icons/extra/*.svg` are hand-written, `icons/` is 5.4 MB with three variants | Later |
 | 19 | Browser tests for the pages (happy-dom or Playwright) and axe-core audit in CI | quality | tests only cover Node API | Later |
@@ -133,16 +132,12 @@ Papers and notes already in the repo (`reports/Icon sound design principles.md`,
 them. `polarsource/polar-js` is archived, so the hand-rolled `fetch` calls to the Polar API are the
 right choice for now.
 
-## 4. Rename
+## 4. Names
 
-- Package `tone-icons` (npm `tone` is Tone.js), display name **Tone**, version 2.1.0.
-- CLI: `tone-icons` (new); `unique-icons` still works and prints a one-line deprecation note.
-- MCP server name `tone`; browser global `window.Tone` (`window.UniqueIcons` kept).
-- React: `ToneIcon` / `useToneIcon` (new); `UniqueIcon` / `useUniqueIcon` kept as aliases.
-- Pages, titles, help text, checkout metadata (`source: 'tone'`), WAV download names.
-- NOTICE keeps the Matita, Foley and roughjs attributions unchanged.
-- Internal ids (`ui-boil`) and the legacy `unique-icons-muted` localStorage key are still read so
-  existing visitors keep their mute choice.
+- Package and CLI `tone-icons` (npm `tone` is Tone.js), display name **Tone**.
+- MCP server name `tone`; browser global `window.ToneIcons`.
+- React: `ToneIcon` / `useToneIcon`.
+- NOTICE keeps the Matita, Foley and roughjs attributions.
 
 ## 5. Decisions for the owner
 

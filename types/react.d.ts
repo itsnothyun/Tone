@@ -31,10 +31,3 @@ export interface ToneIconProps extends ToneIconOptions {
 }
 
 export function ToneIcon(props: ToneIconProps): ReactElement;
-
-/** @deprecated Use useToneIcon. */
-export const useUniqueIcon: typeof useToneIcon;
-/** @deprecated Use ToneIconProps. */
-export type UniqueIconProps = ToneIconProps;
-/** @deprecated Use ToneIcon. */
-export const UniqueIcon: typeof ToneIcon;

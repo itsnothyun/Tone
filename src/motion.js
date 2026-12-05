@@ -108,10 +108,10 @@ export function startBoil(card) {
   if (reduced || !card) return;
   stopBoil();
   const svg = card.querySelector('svg');
-  const turbulence = document.getElementById('ui-boil-turb');
+  const turbulence = document.getElementById('tone-boil-turb');
   if (!svg || !turbulence) return;
   boiledCard = card;
-  svg.style.filter = 'url(#ui-boil)';
+  svg.style.filter = 'url(#tone-boil)';
   let frames = 0;
   let seed = 1;
   boilTimer = setInterval(() => {

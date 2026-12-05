@@ -7,7 +7,6 @@ import { soundMeta, specFor } from '../src/audio.js';
 import { signature } from '../src/motion.js';
 import { RECIPES } from '../src/recipes.js';
 import { VERSION } from '../src/version.js';
-import { basename } from 'node:path';
 
 // `tone-icons list | head` closes stdout early; that is not an error.
 process.stdout.on('error', (error) => {
@@ -21,11 +20,6 @@ const flag = (name, fallback) => {
   const index = args.indexOf(name);
   return index === -1 ? fallback : args[index + 1];
 };
-
-const invokedAs = basename(process.argv[1] || '');
-if (invokedAs === 'unique-icons' && command !== 'mcp') {
-  process.stderr.write('unique-icons is now tone-icons; the old command still works but will be removed.\n');
-}
 
 const FINISHES = ['ink', 'pencil', 'solid', 'duotone', 'glass'];
 
@@ -52,7 +46,7 @@ Usage:
   tone-icons mcp
   tone-icons --version
 
---variant ink|pencil is still accepted. unique-icons is a deprecated alias.
+--variant ink|pencil is still accepted.
 `);
 }
 
